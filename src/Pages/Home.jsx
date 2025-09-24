@@ -9,12 +9,21 @@ const Home = () => {
 
   useEffect(() => {
     const fetchProducts = async () => {
+      // Pehle localStorage check karo
+      const cached = localStorage.getItem("products");
+      if (cached) {
+        setProducts(JSON.parse(cached));
+        setLoading(false);
+        return;
+      }
+
       setLoading(true);
       let { data, error } = await supabase.from("addproduct").select("*");
       if (error) {
         console.error(error);
       } else {
         setProducts(data);
+        localStorage.setItem("products", JSON.stringify(data)); // cache store
       }
       setLoading(false);
     };
@@ -29,7 +38,6 @@ const Home = () => {
 
   return (
     <div className="min-h-screen bg-gray-50">
-    
       {/* Hero Section */}
       <section className="bg-indigo-600 text-white text-center py-20">
         <h2 className="text-4xl font-bold mb-4">Welcome to MyShop</h2>

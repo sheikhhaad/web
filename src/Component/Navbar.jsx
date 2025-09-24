@@ -1,9 +1,10 @@
 import React, { useState } from "react"
 import { ShoppingCartIcon, Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline"
-import { Link } from "react-router-dom"
+import { Link, Navigate, useNavigate } from "react-router-dom"
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false)
+  let navigate = useNavigate();
 
   return (
     <nav className="bg-white shadow-lg">
@@ -11,7 +12,7 @@ const Navbar = () => {
         <div className="flex justify-between h-16">
           {/* Logo */}
           <div className="flex items-center">
-            <span className="text-2xl font-bold text-gray-800">Brand</span>
+            <span className="text-2xl font-bold text-gray-800" onClick={()=>navigate('/')}>Brand</span>
           </div>
 
           {/* Desktop Links */}
