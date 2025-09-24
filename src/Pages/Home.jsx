@@ -48,7 +48,7 @@ const Home = () => {
             <Card
               key={product.id}
               id={product.id}
-              title={product.name}
+              title={product.title}
               img={product.image}
               price={product.price}
               onAddToCart={addToCart}
